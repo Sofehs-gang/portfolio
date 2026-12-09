@@ -43,33 +43,8 @@ export const site = {
       help: "Move with the mouse, touch, arrows or A and D. P pauses.",
     },
   ],
-  projects: [
-    {
-      name: "Sample: Analytics dashboard",
-      category: "SaaS dashboard",
-      preview: "dashboard",
-      tags: ["React", "TypeScript", "Charts"],
-      description: "A demo of how a data-heavy product can be presented.",
-      detail:
-        "Sample layout: overview cards, a revenue chart and a filterable table.",
-    },
-    {
-      name: "Sample: Interactive 3D scene",
-      category: "WebGL experience",
-      preview: "webgl",
-      tags: ["Three.js", "React Three Fiber", "GSAP"],
-      description: "A demo of how a real-time 3D piece can be presented.",
-      detail:
-        "Sample layout: a full-screen scene with scroll-driven camera moves.",
-    },
-    {
-      name: "Sample: Booking web app",
-      category: "Web application",
-      preview: "app",
-      tags: ["Next.js", "Laravel", "Inertia.js"],
-      description: "A demo of how a full-stack application can be presented.",
-      detail: "Sample layout: sign-in, a calendar view and an admin area.",
-    },
-  ] as Project[],
+  // Your team's real projects. The demo samples in sampleProjects.ts are shown after these.
+  // Example: { name: "[PROJECT]", description: "[ONE LINE]", tags: ["React"], image: "/shot.png", link: "https://..." }
+  projects: [] as Project[],
   socials: [] as { label: string; url: string }[],
 };
