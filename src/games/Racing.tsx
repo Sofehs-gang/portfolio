@@ -49,7 +49,7 @@ export default function Racing({ live }: { live: boolean }) {
       s.shown = score;
       let best = score;
       try { best = Math.max(score, Number(localStorage.getItem("best") || 0)); localStorage.setItem("best", String(best)); } catch {}
-      say(`${s.over ? "Crashed. " : ""}Score ${score}, best ${best}`);
+      say(`${s.over ? "تصادف! " : ""}امتیاز ${score}، بهترین ${best}`);
     }
   });
   return <>

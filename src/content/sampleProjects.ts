@@ -1,9 +1,9 @@
-// Demo projects only. They are labelled as samples on screen. Replace freely.
+// پروژه‌های نمونه (دمو). روی صفحه با برچسب «نمونه» نمایش داده می‌شوند.
 export const samples = [
-  { name: "Sample: Analytics dashboard", category: "SaaS dashboard", preview: "dashboard", tags: ["React", "TypeScript", "Charts"],
-    description: "A demo of how a data-heavy product can be presented.", detail: "Sample layout: overview cards, a revenue chart and a filterable table." },
-  { name: "Sample: Interactive 3D scene", category: "WebGL experience", preview: "webgl", tags: ["Three.js", "React Three Fiber", "GSAP"],
-    description: "A demo of how a real-time 3D piece can be presented.", detail: "Sample layout: a full-screen scene with scroll-driven camera moves." },
-  { name: "Sample: Booking web app", category: "Web application", preview: "app", tags: ["Next.js", "Laravel", "Inertia.js"],
-    description: "A demo of how a full-stack application can be presented.", detail: "Sample layout: sign-in, a calendar view and an admin area." },
+  { name: "نمونه: داشبورد تحلیلی", category: "داشبورد SaaS", preview: "dashboard", tags: ["React", "TypeScript", "Charts"],
+    description: "نمونه‌ای از ارائه‌ی یک محصول داده‌محور.", detail: "چیدمان نمونه: کارت‌های خلاصه، نمودار درآمد و جدول قابل فیلتر." },
+  { name: "نمونه: صحنه‌ی سه‌بعدی تعاملی", category: "تجربه‌ی WebGL", preview: "webgl", tags: ["Three.js", "React Three Fiber", "GSAP"],
+    description: "نمونه‌ای از ارائه‌ی یک کار سه‌بعدی بلادرنگ.", detail: "چیدمان نمونه: صحنه‌ی تمام‌صفحه با حرکت دوربین هماهنگ با اسکرول." },
+  { name: "نمونه: وب‌اپ رزرو", category: "برنامه‌ی وب", preview: "app", tags: ["Next.js", "Laravel", "Inertia.js"],
+    description: "نمونه‌ای از ارائه‌ی یک برنامه‌ی کامل فول‌استک.", detail: "چیدمان نمونه: ورود، تقویم رزرو و پنل مدیریت." },
 ];

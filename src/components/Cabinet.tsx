@@ -49,8 +49,8 @@ export default function Cabinet() {
       return new CanvasTexture(c);
     };
     return [body, new TubeGeometry(path, 200, .02, 8),
-      text(1024, 224, "#C65B42", (x) => { x.fillStyle = "#EAE5DA"; x.font = "900 110px sans-serif"; x.fillText(site.name, 512, 112, 940); }),
-      text(1024, 256, "#25282b", (x) => { x.fillStyle = "#EAE5DA"; x.font = "700 44px sans-serif"; ["GAMES", "PROJECTS", "CONTACT", "HOME"].forEach((l, i) => x.fillText(l, 128 + i * 256, 128, 230)); })];
+      text(1024, 224, "#C65B42", (x) => { x.fillStyle = "#EAE5DA"; x.font = "900 110px Tahoma, 'Segoe UI', sans-serif"; x.fillText(site.name, 512, 112, 940); }),
+      text(1024, 256, "#25282b", (x) => { x.fillStyle = "#EAE5DA"; x.font = "700 46px Tahoma, 'Segoe UI', sans-serif"; ["بازی‌ها", "پروژه‌ها", "تماس", "خانه"].forEach((l, i) => x.fillText(l, 128 + i * 256, 128, 230)); })];
   }, []);
   useFrame(({ clock }, dt) => {
     const g = group.current!, o = cab.out, t = clock.elapsedTime;

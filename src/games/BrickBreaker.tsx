@@ -47,7 +47,7 @@ export default function BrickBreaker({ live }: { live: boolean }) {
       m.visible = s.hp[i] > 0;
       (m.material as MeshStandardMaterial).emissiveIntensity = s.hp[i] > 1 ? .7 : .15;
     });
-    const text = `${over ? "Game over. " : s.paused ? "Paused. " : ""}Score ${s.score}, lives ${s.lives}, level ${s.level}, combo ${s.combo}`;
+    const text = `${over ? "باختی. " : s.paused ? "متوقف. " : ""}امتیاز ${s.score}، جان ${s.lives}، مرحله ${s.level}، کمبو ${s.combo}`;
     if (live && text !== s.text) { s.text = text; say(text); }
   });
   return <>

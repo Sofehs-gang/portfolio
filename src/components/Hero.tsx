@@ -10,7 +10,7 @@ import { activate, press, stick } from "../lib/arcade";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { audio, blip } from "../lib/sound";
 
-const Loading = () => <p className="loading" role="status">Powering up the arcade</p>;
+const Loading = () => <p className="loading" role="status">در حال روشن کردن آرکید</p>;
 const ArcadeCanvas = dynamic(() => import("./ArcadeCanvas"), { ssr: false, loading: Loading });
 
 export default function Hero() {
@@ -42,11 +42,10 @@ export default function Hero() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) { Object.assign(cab, { cx: 0, cy: 2.45, cz: 4.8, ty: 2.4, rot: 0, light: 1, glow: 1 }); usePower.setState({ on: true, away: true }); return; }
     gsap.registerPlugin(ScrollTrigger);
     const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top top+=72", end: "bottom bottom", scrub: .8,
-      onUpdate: ({ progress: p }) => usePower.setState({ on: p > .5 && p < .82, away: p > .08 }) } });
+      onUpdate: ({ progress: p }) => usePower.setState({ on: p > .5, away: p > .08 }) } });
     tl.to(cab, { cx: 1.2, cy: 2.5, cz: 7.5, ty: 2.3, rot: .25, light: .8, glow: .4, duration: 3, ease: "power1.inOut" })
       .to(cab, { cx: 0, cy: 2.45, cz: 4.8, ty: 2.4, rot: 0, light: 1, glow: 1, duration: 3.5, ease: "power2.inOut" })
-      .to(cab, { duration: 1.5 })
-      .to(cab, { out: 1, duration: 2, ease: "power1.in" });
+      .to(cab, { duration: 2 });
     return () => { tl.scrollTrigger?.kill(); tl.kill(); };
   }, []);
   const enter = () => {
@@ -75,19 +74,19 @@ export default function Hero() {
 
   const n = selected(index);
   return (
-    <section id="arcade" ref={ref} aria-label="Game arcade" className={`arcade ${playing ? "playing" : ""} ${away ? "away" : ""}`} style={{ ["--c" as string]: game.color }}>
+    <section id="arcade" ref={ref} aria-label="آرکید بازی" className={`arcade ${playing ? "playing" : ""} ${away ? "away" : ""}`} style={{ ["--c" as string]: game.color }}>
       <div className="view">
         <div className="intro">
-          <h1>Step up.<br />Press play.</h1>
+          <h1>آماده‌ای؟<br />بازی را شروع کن.</h1>
           <p>{site.tagline}</p>
-          <button className="cue" disabled={!webgl} onClick={enter}>Scroll to enter the arcade</button>
-          <a href="#work" className="muted">Skip games</a>
+          
+          
         </div>
         <div className="stage">
           {load && webgl ? <ArcadeCanvas active={active} /> : (
             <div className="loading">
-              {webgl ? <button className="btn" onClick={() => setLoad(true)}>Load 3D arcade</button>
-                : <p>3D isn’t available. Open this page in a browser with WebGL to play.</p>}
+              {webgl ? <button className="btn" onClick={() => setLoad(true)}>بارگذاری آرکید سه‌بعدی</button>
+                : <p>سه‌بعدی در این مرورگر در دسترس نیست. برای بازی، مرورگری با پشتیبانی WebGL باز کن.</p>}
             </div>
           )}
         </div>
@@ -95,14 +94,14 @@ export default function Hero() {
           {playing ? (<>
             <p aria-live="polite" style={{ width: "100%", textAlign: "center" }}><b>{game.title}.</b> {status} <span className="muted">{game.help}</span></p>
             <GameOptions game={n} />
-            {n === 2 && <button className="btn" aria-label="Steer left" onClick={() => steer.move(-1)}>←</button>}
-            <button className="btn" onClick={restart}>Restart</button>
-            <button className="btn" onClick={back}>Back to arcade menu</button>
-            {n === 2 && <button className="btn" aria-label="Steer right" onClick={() => steer.move(1)}>→</button>}
-          </>) : on && (<nav className="hubnav" aria-label="Arcade">
-            {["Menu", "Games", "Projects", "Contact"].map((l) => <button key={l} aria-current={screen === l.toLowerCase()} onClick={() => goto(l.toLowerCase())}>{l}</button>)}
+            {n === 2 && <button className="btn" aria-label="فرمان به چپ" onClick={() => steer.move(-1)}>←</button>}
+            <button className="btn" onClick={restart}>شروع دوباره</button>
+            <button className="btn" onClick={back}>بازگشت به منوی آرکید</button>
+            {n === 2 && <button className="btn" aria-label="فرمان به راست" onClick={() => steer.move(1)}>→</button>}
+          </>) : on && (<nav className="hubnav" aria-label="آرکید">
+            {[["منو", "menu"], ["بازی‌ها", "games"], ["پروژه‌ها", "projects"], ["تماس", "contact"]].map(([l, id]) => <button key={id} aria-current={screen === id} onClick={() => goto(id)}>{l}</button>)}
           </nav>)}
-          <button className="btn" aria-pressed={!muted} onClick={() => setMuted(!muted)}>Sound {muted ? "off" : "on"}</button>
+          <button className="btn" aria-pressed={!muted} onClick={() => setMuted(!muted)}>صدا {muted ? "خاموش" : "روشن"}</button>
         </div>
       </div>
     </section>

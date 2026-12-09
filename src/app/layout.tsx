@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Bricolage_Grotesque } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import Nav from "../components/Nav";
 import { site } from "../content/site";
 import "./globals.css";
 
-const body = Atkinson_Hyperlegible({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-body" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display" });
+const body = Vazirmatn({ subsets: ["arabic", "latin"], variable: "--font-body" });
 export const metadata: Metadata = { title: site.name, description: site.tagline };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="fa"  className={body.variable}>
       <body><Nav />{children}</body>
     </html>
   );

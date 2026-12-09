@@ -63,11 +63,11 @@ export default function Chess({ live }: { live: boolean }) {
   }, [live]);
   useEffect(() => {
     if (!live) return;
-    const who = game.turn() === "w" ? "White" : "Pink";
-    say(game.isCheckmate() ? `Checkmate. ${who === "White" ? "Pink" : "White"} wins`
-      : game.isStalemate() ? "Draw by stalemate" : game.isThreefoldRepetition() ? "Draw by repetition"
-      : game.isInsufficientMaterial() ? "Draw: not enough material" : game.isDraw() ? "Draw by fifty-move rule"
-      : `${who} to move${game.inCheck() ? ", in check" : ""}`);
+    const who = game.turn() === "w" ? "سفید" : "صورتی";
+    say(game.isCheckmate() ? `مات! ${who === "سفید" ? "صورتی" : "سفید"} برد`
+      : game.isStalemate() ? "مساوی (پات)" : game.isThreefoldRepetition() ? "مساوی (تکرار)"
+      : game.isInsufficientMaterial() ? "مساوی (مهره‌ی ناکافی)" : game.isDraw() ? "مساوی (قانون پنجاه حرکت)"
+      : `نوبت ${who}${game.inCheck() ? "، کیش!" : ""}`);
     useOptions.setState({
       log: game.history().map((m, i) => (i % 2 ? m : `${i / 2 + 1}. ${m}`)).join(" "),
       taken: history.flatMap((m) => m.captured ? [(m.color === "w" ? "♟♞♝♜♛" : "♙♘♗♖♕")["pnbrq".indexOf(m.captured)]] : []).join(""),
