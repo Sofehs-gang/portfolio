@@ -7,12 +7,12 @@ type Project = {
   link?: string;
 };
 export const site = {
-  name: "[TEAM NAME]",
-  tagline: "[TAGLINE]",
-  about: "[Tell visitors who your team is and how you work.]",
+  name: "gange sofe",
+  tagline: "boogi boogi",
+  about: "small team with 3 stupid member who try to surive in this economy",
   // Set to "/models/arcade/cabinet.glb" once you add that file to /public.
   cabinetModel: "",
-  email: "hello@example.com",
+  email: "gangesofe@gmail.com",
   games: [
     {
       title: "Tic-tac-toe",
